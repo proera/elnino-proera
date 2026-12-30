@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>Proera — PS5 14.23 Native Bootstrap</title>
+    <link rel="icon" type="image/svg+xml" href="assets/proera-mark.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ── Loading overlay ───────────────────────────────────────────── -->
+    <div class="boot" id="boot" role="status" aria-live="polite">
+      <div class="boot-card">
+        <img class="boot-mark" src="assets/proera-mark.svg" alt="" aria-hidden="true" />
+
+        <h1 class="wordmark" aria-label="Proera">PROERA</h1>
+        <p class="boot-sub">Native bootstrap &middot; PS5 14.23</p>
+
+        <div class="boot-progress" aria-hidden="true">
+          <div class="boot-bar" id="boot-bar"></div>
+        </div>
+
+        <p class="boot-step" id="boot-step">Inicializando ambiente&hellip;</p>
+
+        <ul class="boot-checks" id="boot-checks">
+          <li data-step="0"><span class="tick"></span>Carregando shell</li>
+          <li data-step="1"><span class="tick"></span>Detectando firmware</li>
+          <li data-step="2"><span class="tick"></span>Preparando FontRanges</li>
+          <li data-step="3"><span class="tick"></span>Handoff nativo</li>
+        </ul>
+      </div>
+      <p class="boot-foot">by <strong>Proera</strong> &middot; base ElNino (BreadJS)</p>
+    </div>
+
+    <!-- ── Main app ─────────────────────────────────────────────────── -->
+    <main class="page" id="app" hidden>
+      <header class="intro">
+        <div class="brand-row">
+          <img class="project-logo" src="assets/proera-mark.svg" alt="" aria-hidden="true" />
+          <div class="brand-copy">
+            <div class="wordmark-sm">PROERA</div>
+            <p class="creators">base <strong>ElNino</strong> &middot; BreadJS / Ascend / GK1899</p>
+            <p class="fw-detect" id="fw-detect" aria-live="polite" hidden>Detectando firmware&hellip;</p>
+          </div>
+        </div>
+
+        <div class="chip-row">
+          <span class="chip"><span class="status-dot" id="status-dot"></span><span id="status-text">Pronto</span></span>
+          <span class="chip chip-ghost">14.22 &middot; 14.23</span>
+        </div>
+      </header>
+
+      <section class="console" aria-label="Logs do console">
+        <div class="console-header">
+          <div class="console-heading">
+            <span class="console-icon" aria-hidden="true">&gt;_</span>
+            <h2>Console</h2>
+          </div>
+          <span class="console-status"><span id="log-count">aguardando</span></span>
+        </div>
+        <div class="log-output" id="log-output" role="log" aria-live="polite" aria-relevant="additions">
+          <pre id="console"></pre>
+        </div>
+        <div class="console-footer"><span>SAÍDA NATIVA</span><span id="log-count-2">native bootstrap</span></div>
+      </section>
+
+      <p id="success-banner" class="success-banner" role="status" hidden></p>
+
+      <p id="restart-banner" class="restart-banner" role="alert" hidden>
+        &#9888; Algo falhou &mdash; <strong>reinicie o PS5</strong> e recarregue esta página para tentar de novo.
+      </p>
+
+      <footer class="credits-area">
+        <div class="credits">
+          <p><strong>SSN (Jaden Miller)</strong> — userland R/W</p>
+          <p><strong>TFujiwara</strong> — NaN subscription GLM 5.3</p>
+          <p><strong>discodrew</strong> — Claude subscription</p>
+        </div>
+        <aside class="community-thanks">
+          <strong>UnknownLabs</strong>
+          <span>Valeu pelas calls e pela companhia.</span>
+        </aside>
+      </footer>
+    </main>
+
+    <!-- Native bootstrap entry. Kept identical to upstream so the exploit
+         chain behaves the same; only presentation is customised. -->
+    <script>
+      (function () {
+        // Load ONLY this deployment's src/main.js. The upstream page carries a
+        // fallback to breadjs.github.io/elnino, which would silently run the
+        // UNPATCHED chain if the local load ever failed — so it is deliberately
+        // removed here. A failure must be visible, never masked by upstream.
+        const cacheBust = '?v=' + Date.now();
+
+        function load(src, onerror) {
+          const script = document.createElement('script');
+          script.src = src + cacheBust;
+          script.async = false;
+          if (onerror) script.onerror = onerror;
+          document.body.appendChild(script);
+        }
+
+        load('src/main.js', function () {
+          // Sticky, visible failure instead of a silent fallback.
+          const banner = document.getElementById('restart-banner');
+          if (banner) banner.hidden = false;
+          const step = document.getElementById('boot-step');
+          if (step) step.textContent = 'Falha ao carregar src/main.js desta página.';
+          const dot = document.getElementById('status-dot');
+          if (dot) dot.classList.add('is-bad');
+        });
+      })();
+    </script>
+    <script src="boot-ui.js"></script>
+  </body>
+</html>
